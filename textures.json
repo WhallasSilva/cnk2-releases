@@ -21,6 +21,26 @@
       "size_bytes": 13002342,
       "description": "Upscale neural Real-ESRGAN 4x com acabamento pintado/suave.",
       "url": "https://github.com/WhallasSilva/cnk2-releases/releases/download/textures/ia_pack_cnk2_hd_pack.zip"
+    },
+    {
+      "id": "retro_lcd_4x",
+      "name": "Retro LCD 4x",
+      "author": "Whallas",
+      "version": "1.0",
+      "sprites": 208,
+      "size_bytes": 765460,
+      "description": "Estilo clássico com grelha de ecrã LCD retro em 4x.",
+      "url": "https://github.com/WhallasSilva/cnk2-releases/releases/download/textures/retro_lcd_4x.zip"
+    },
+    {
+      "id": "pixel_perfect_4x",
+      "name": "Pixel Perfect 4x",
+      "author": "Whallas",
+      "version": "1.0",
+      "sprites": 208,
+      "size_bytes": 325058,
+      "description": "Pixéis nítidos em 4x sem suavização, mantendo o aspeto original.",
+      "url": "https://github.com/WhallasSilva/cnk2-releases/releases/download/textures/pixel_perfect_4x.zip"
     }
   ]
 }
