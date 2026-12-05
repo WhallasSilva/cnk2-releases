@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cnk2.online",
+      "sha256_cert_fingerprints": [
+        "64:51:12:06:13:29:2C:AA:AE:EA:04:2D:A5:E3:4A:55:57:54:23:BD:9A:6B:56:94:6F:B7:AB:69:E8:14:72:DC"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cnk2.online.debug",
+      "sha256_cert_fingerprints": [
+        "64:51:12:06:13:29:2C:AA:AE:EA:04:2D:A5:E3:4A:55:57:54:23:BD:9A:6B:56:94:6F:B7:AB:69:E8:14:72:DC"
+      ]
+    }
+  }
+]
