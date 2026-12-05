@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0e1a">
+  <title>Crash Nitro Kart 2 Online — Convite de Sala</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#162447,#070b14 70%);color:#f0f6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .card{width:100%;max-width:420px;background:#10182b;border:1px solid #263d6b;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+    h1{font-size:20px;letter-spacing:.4px;color:#ffd35c;margin-bottom:6px}
+    .sub{font-size:13px;color:#9bb3d8;margin-bottom:18px}
+    .codebox{background:#0a1120;border:1px solid #2d4e8a;border-radius:12px;padding:14px;margin-bottom:18px}
+    .clbl{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#7fa3d4;margin-bottom:4px}
+    .code{font-size:30px;font-weight:800;letter-spacing:5px;color:#ffffff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:none;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;margin-bottom:10px}
+    .btn-go{background:linear-gradient(180deg,#22c56e,#158f4d);color:#fff}
+    .btn-copy{background:#1c2d4f;color:#d8e8ff;border:1px solid #355894}
+    .btn-dl{background:#152038;color:#9cc2f5;border:1px solid #29416d;font-size:13px;padding:11px}
+    .hint{font-size:12px;color:#8aa2c8;margin-top:8px;line-height:1.45}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CRASH NITRO KART 2 ONLINE</h1>
+    <div class="sub" id="subtitle">Convite direto para sala multiplayer</div>
+    <div class="codebox">
+      <div class="clbl">Código da Sala</div>
+      <div class="code" id="codeText">------</div>
+    </div>
+    <a class="btn btn-go" id="openAppBtn" href="cnk2://join">Abrir no CNK2 Online</a>
+    <button class="btn btn-copy" id="copyBtn" type="button">Copiar Código</button>
+    <a class="btn btn-dl" href="https://github.com/WhallasSilva/cnk2-releases/releases/download/latest/CrashNitroKart2_Online_v6.apk">Não tem o jogo? Baixar APK atualizado</a>
+    <div class="hint" id="hint">Se o jogo não abrir automaticamente, toque em <b>Abrir no CNK2 Online</b> ou cole o código em <b>Salas &rarr; Código</b>.</div>
+  </div>
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search);
+      var c = (p.get("c") || p.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      var s = (p.get("s") || p.get("srv") || "").trim();
+      var codeEl = document.getElementById("codeText");
+      var btnOpen = document.getElementById("openAppBtn");
+      var btnCopy = document.getElementById("copyBtn");
+      if (c.length === 6) {
+        codeEl.textContent = c;
+        var deep = "cnk2://join?c=" + encodeURIComponent(c) + (s ? ("&s=" + encodeURIComponent(s)) : "");
+        btnOpen.href = deep;
+        setTimeout(function(){ window.location.href = deep; }, 180);
+      } else {
+        codeEl.textContent = "INVÁLIDO";
+        document.getElementById("subtitle").textContent = "Nenhum código de sala informado no link.";
+      }
+      btnCopy.addEventListener("click", function(){
+        if (c.length !== 6) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(c).then(function(){ btnCopy.textContent = "Código copiado!"; });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
